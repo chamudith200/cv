@@ -190,31 +190,43 @@ code {
   margin-top: 2.75rem;
 }
 
-/* A thin accent line draws in beside the project you're reading. */
-@media (hover: hover) and (min-width: 761px) {
-  .project::before {
-    content: "";
-    position: absolute;
-    top: 0.25rem;
-    bottom: 0.25rem;
-    left: -1.5rem;
-    width: 2px;
-    background: var(--link);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.3s ease;
-  }
+/* A thin accent line beside the project you're reading: on hover with a
+   mouse, or (on touch screens) the project in the middle of the screen,
+   which main.js marks with .is-current. */
+.project::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: -1.5rem;
+  width: 2px;
+  background: var(--link);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
 
+.project__name {
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) and (min-width: 761px) {
   .project:hover::before,
   .project:focus-within::before {
     transform: scaleY(1);
   }
 
-  .project__name {
-    transition: color 0.2s ease;
+  .project:hover .project__name {
+    color: var(--link);
+  }
+}
+
+@media (hover: none), (max-width: 760px) {
+  .project.is-current::before {
+    transform: scaleY(1);
   }
 
-  .project:hover .project__name {
+  .project.is-current .project__name {
     color: var(--link);
   }
 }
@@ -459,8 +471,54 @@ code {
     padding-top: 0;
   }
 
+  /* The section label becomes a frosted bar pinned to the top of the
+     screen while you scroll through that section. */
+  .block__label {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -1.25rem;
+    padding: 0.7rem 1.25rem;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .block__label.is-stuck {
+    color: var(--ink);
+    border-bottom-color: var(--rule);
+    box-shadow: 0 6px 16px -12px rgb(0 0 0 / 0.35);
+  }
+
+  .block {
+    gap: 0.4rem;
+    padding-top: 0.75rem;
+  }
+
+  .project::before {
+    left: -0.75rem;
+  }
+
+  /* Figures run edge to edge on phones. */
   .figure {
-    padding: 1rem 0.85rem 0.85rem;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    border-radius: 0;
+  }
+
+  .memmap__region:active .memmap__box {
+    border-color: var(--link);
+    background: color-mix(in srgb, var(--link) 7%, var(--surface));
+  }
+
+  .insn__field:active {
+    background: color-mix(in srgb, var(--link) 14%, var(--surface));
+  }
+
+  .figure {
+    padding: 1rem 1.25rem 0.85rem;
   }
 
   .memmap {
@@ -538,11 +596,24 @@ code {
   }
 
   .figure {
+    margin-left: 0;
+    margin-right: 0;
     padding: 0;
   }
 
   .block__label {
     position: static;
+    margin: 0;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .project::before {
+    display: none;
   }
 
   a {
