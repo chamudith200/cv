@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thenura Chamudith, computer science student. C, x86 assembly, a hobby kernel, CPU emulators and small C libraries.">
+  <meta name="color-scheme" content="light dark">
+  <title>Thenura Chamudith</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="intro">
+      <h1>Thenura Chamudith</h1>
+      <p class="lede">
+        I'm a computer science student who likes working close to the hardware.
+        Most of what I write is C, with x86 assembly where it's needed.
+      </p>
+      <p class="intro__links">
+        <a href="mailto:chamudiththenura@gmail.com">chamudiththenura@gmail.com</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="https://github.com/chamudith200">github.com/chamudith200</a>
+      </p>
+    </header>
+
+    <main>
+      <section class="block" aria-labelledby="about-label">
+        <h2 class="block__label" id="about-label">About</h2>
+        <div class="block__body">
+          <p>
+            Right now I'm writing a small 32-bit x86 kernel from scratch. Before
+            that I wrote a 6502 simulator, then designed my own 8-bit instruction
+            set and an emulator to run it. In between, I write single-header C
+            libraries with no dependencies.
+          </p>
+          <p class="tools">
+            <span class="tools__label">Tools</span>
+            C, x86 assembly (NASM), GCC, Make, QEMU, Linux, Git
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="projects-label">
+        <h2 class="block__label" id="projects-label">Projects</h2>
+        <ol class="block__body projects">
+          <li class="project">
+            <h3 class="project__name">os</h3>
+            <p class="project__meta">
+              C, NASM <span class="dot" aria-hidden="true">·</span>
+              <span class="status">in progress</span> <span class="dot" aria-hidden="true">·</span>
+              <a href="https://github.com/chamudith200/os">chamudith200/os</a>
+            </p>
+            <p>
+              A 32-bit x86 kernel and bootloader, tested in QEMU. The two-sector
+              bootloader reads the kernel off the disk with BIOS <code>int 0x13</code>,
+              enables the A20 line, loads a flat GDT and switches the CPU into
+              protected mode. The kernel is freestanding C with its own linker
+              script and a VGA text-mode driver. Interrupts, a keyboard driver
+              and paging are next.
+            </p>
+            <figure class="figure">
+<pre><code><span class="addr">0x007C00</span>  boot sector, loaded by the BIOS
+<span class="addr">0x010000</span>  kernel, 63 sectors read from disk
+<span class="addr">0x090000</span>  kernel stack, grows down
+<span class="addr">0x0B8000</span>  VGA text buffer, 80×25</code></pre>
+              <figcaption>Where things live in memory at boot.</figcaption>
+            </figure>
+          </li>
+
+          <li class="project">
+            <h3 class="project__name">simple8</h3>
+            <p class="project__meta">
+              C <span class="dot" aria-hidden="true">·</span>
+              <a href="https://github.com/chamudith200/simple8">chamudith200/simple8</a>
+            </p>
+            <p>
+              An 8-bit CPU architecture I designed, and an emulator for it. Four
+              general-purpose registers, a stack, 256 bytes of flat RAM, and
+              terminal I/O instructions. Every instruction is two bytes with a
+              4-bit opcode. Programs are raw binary ROMs. The full instruction set
+              is written up in the repo.
+            </p>
+            <figure class="figure">
+<pre><code>byte 0          byte 1
+[ OP ][ N2 ]    [ N3 ][ N4 ]
+ 4bit  4bit      4bit  4bit</code></pre>
+              <figcaption>The instruction format.</figcaption>
+            </figure>
+          </li>
+
+          <li class="project">
+            <h3 class="project__name">6502</h3>
+            <p class="project__meta">
+              C <span class="dot" aria-hidden="true">·</span>
+              <a href="https://github.com/chamudith200/6502">chamudith200/6502</a>
+            </p>
+            <p>
+              A simulator for the MOS 6502 with 64&nbsp;KB of memory and the
+              processor status flags. It implements LDA, STA, LDX, LDY, ADC and
+              the branch instructions, with zero-page, absolute, indexed and
+              indirect addressing, and loads programs from ROM files.
+            </p>
+          </li>
+
+          <li class="project">
+            <h3 class="project__name">bmp.h</h3>
+            <p class="project__meta">
+              C <span class="dot" aria-hidden="true">·</span>
+              <a href="https://github.com/chamudith200/StegBMP">chamudith200/StegBMP</a>
+            </p>
+            <p>
+              A single-header library for reading and writing uncompressed 24-bit
+              BMP files. Packed structs that match the on-disk headers, row padding
+              handled for you, and helpers that generate solid and gradient images.
+            </p>
+          </li>
+
+          <li class="project">
+            <h3 class="project__name">matrix-lib</h3>
+            <p class="project__meta">
+              C <span class="dot" aria-hidden="true">·</span>
+              <a href="https://github.com/chamudith200/matrix-lib">chamudith200/matrix-lib</a>
+            </p>
+            <p>
+              A single-header matrix library. Create, transpose, identity and
+              bounds-checked get and set, with a distinct error code for each way a
+              call can fail: null pointers, mismatched dimensions, out-of-bounds
+              indexes and aliased output buffers.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="contact-label">
+        <h2 class="block__label" id="contact-label">Contact</h2>
+        <div class="block__body">
+          <p>
+            Email is the best way to reach me:
+            <a href="mailto:chamudiththenura@gmail.com">chamudiththenura@gmail.com</a>
+            <button class="copy" type="button" data-copy="chamudiththenura@gmail.com" hidden>copy</button>
+          </p>
+          <p>
+            All of the code above is on GitHub at
+            <a href="https://github.com/chamudith200">github.com/chamudith200</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span id="year">2026</span> Thenura Chamudith</p>
+    </footer>
+  </div>
+</body>
+</html>
