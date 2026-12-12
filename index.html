@@ -61,11 +61,37 @@
               and paging are next.
             </p>
             <figure class="figure">
-<pre><code><span class="addr">0x007C00</span>  boot sector, loaded by the BIOS
-<span class="addr">0x010000</span>  kernel, 63 sectors read from disk
-<span class="addr">0x090000</span>  kernel stack, grows down
-<span class="addr">0x0B8000</span>  VGA text buffer, 80×25</code></pre>
-              <figcaption>Where things live in memory at boot.</figcaption>
+              <ol class="memmap" aria-label="Memory map at boot, highest address first">
+                <li class="memmap__region">
+                  <span class="memmap__addr">0x0B8000</span>
+                  <span class="memmap__box">
+                    <span class="memmap__name">VGA text buffer</span>
+                    <span class="memmap__note">80×25</span>
+                  </span>
+                </li>
+                <li class="memmap__region">
+                  <span class="memmap__addr">0x090000</span>
+                  <span class="memmap__box">
+                    <span class="memmap__name">kernel stack</span>
+                    <span class="memmap__note">grows down <span aria-hidden="true">↓</span></span>
+                  </span>
+                </li>
+                <li class="memmap__region">
+                  <span class="memmap__addr">0x010000</span>
+                  <span class="memmap__box">
+                    <span class="memmap__name">kernel</span>
+                    <span class="memmap__note">63 sectors read from disk</span>
+                  </span>
+                </li>
+                <li class="memmap__region">
+                  <span class="memmap__addr">0x007C00</span>
+                  <span class="memmap__box">
+                    <span class="memmap__name">boot sector</span>
+                    <span class="memmap__note">loaded by the BIOS</span>
+                  </span>
+                </li>
+              </ol>
+              <figcaption>Where things live in memory at boot, highest address at the top.</figcaption>
             </figure>
           </li>
 
@@ -83,10 +109,23 @@
               is written up in the repo.
             </p>
             <figure class="figure">
-<pre><code>byte 0          byte 1
-[ OP ][ N2 ]    [ N3 ][ N4 ]
- 4bit  4bit      4bit  4bit</code></pre>
-              <figcaption>The instruction format.</figcaption>
+              <div class="insn" role="img" aria-label="Instruction format: byte 0 holds OP and N2, byte 1 holds N3 and N4. Each field is 4 bits.">
+                <div class="insn__byte">
+                  <span class="insn__byte-label">byte 0</span>
+                  <span class="insn__fields">
+                    <span class="insn__field insn__field--op">OP</span>
+                    <span class="insn__field">N2</span>
+                  </span>
+                </div>
+                <div class="insn__byte">
+                  <span class="insn__byte-label">byte 1</span>
+                  <span class="insn__fields">
+                    <span class="insn__field">N3</span>
+                    <span class="insn__field">N4</span>
+                  </span>
+                </div>
+              </div>
+              <figcaption>The instruction format. Every field is 4 bits.</figcaption>
             </figure>
           </li>
 
